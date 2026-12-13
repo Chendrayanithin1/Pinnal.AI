@@ -1,0 +1,72 @@
+[
+  {
+    "integrator": "semi_implicit",
+    "bending": "dihedral",
+    "damped": false,
+    "n": 30,
+    "dt": 7.640161509062031e-05,
+    "substeps": 1,
+    "steps": 10000,
+    "finite": true,
+    "max_abs_rel_dev": 0.00015607339367308012,
+    "max_rel_rise": 2.028753938920131e-05,
+    "max_rel_above_E0": 0.0001492202043855362,
+    "drift_over_run": 1.5304364917980054e-05
+  },
+  {
+    "integrator": "semi_implicit",
+    "bending": "dihedral",
+    "damped": true,
+    "n": 30,
+    "dt": 7.640161509062031e-05,
+    "substeps": 1,
+    "steps": 10000,
+    "finite": true,
+    "max_abs_rel_dev": 0.38924549072822456,
+    "max_rel_rise": -9.538158081051173e-08,
+    "max_rel_above_E0": 0.0,
+    "drift_over_run": -0.43350640360165343
+  },
+  {
+    "integrator": "semi_implicit",
+    "bending": "springs",
+    "damped": false,
+    "n": 30,
+    "dt": 7.639772122115264e-05,
+    "substeps": 1,
+    "steps": 10000,
+    "finite": true,
+    "max_abs_rel_dev": 0.0001621119674584746,
+    "max_rel_rise": 2.9121782965517793e-05,
+    "max_rel_above_E0": 0.00014844166487815494,
+    "drift_over_run": 2.542963924494679e-05
+  },
+  {
+    "integrator": "xpbd",
+    "bending": "dihedral",
+    "damped": false,
+    "n": 30,
+    "dt": 0.002,
+    "substeps": 20,
+    "steps": 10000,
+    "finite": true,
+    "max_abs_rel_dev": 0.45965834288741225,
+    "max_rel_rise": 9.199837300163938e-05,
+    "max_rel_above_E0": 0.00048398105586467126,
+    "drift_over_run": -0.30932316984443337
+  },
+  {
+    "integrator": "xpbd",
+    "bending": "dihedral",
+    "damped": true,
+    "n": 30,
+    "dt": 0.002,
+    "substeps": 20,
+    "steps": 10000,
+    "finite": true,
+    "max_abs_rel_dev": 0.5040905792535353,
+    "max_rel_rise": 4.125086446871151e-07,
+    "max_rel_above_E0": 0.0,
+    "drift_over_run": -0.07599896340367435
+  }
+]

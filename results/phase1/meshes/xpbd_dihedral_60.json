@@ -1,0 +1,8 @@
+{
+  "bending": "dihedral",
+  "drape_coefficient": 0.35323326070142064,
+  "integrator": "xpbd",
+  "n": 60,
+  "params": "params/phase1_placeholder.csv (all assumed)",
+  "settled": true
+}

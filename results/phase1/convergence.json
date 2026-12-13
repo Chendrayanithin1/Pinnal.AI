@@ -1,0 +1,75 @@
+{
+  "semi_implicit/dihedral": {
+    "drape_coefficient": {
+      "d_30_60": 0.0541658353299726,
+      "d_60_90": 0.000276452707208219,
+      "rel_60_90": 0.000830518696722214,
+      "observed_order": 7.368697249576632,
+      "shrinking": true,
+      "within_tol": true,
+      "pass": true,
+      "all_settled": true
+    },
+    "edge_drop": {
+      "d_30_60": 0.0019547571765753877,
+      "d_60_90": 0.001119015576614972,
+      "rel_60_90": 0.02304701314521389,
+      "observed_order": NaN,
+      "shrinking": true,
+      "within_tol": false,
+      "pass": false
+    },
+    "role": "reference (must pass)"
+  },
+  "xpbd/dihedral": {
+    "drape_coefficient": {
+      "d_30_60": 0.04783875879648242,
+      "d_60_90": 0.029003006957875666,
+      "rel_60_90": 0.08945188372463246,
+      "observed_order": NaN,
+      "shrinking": true,
+      "within_tol": false,
+      "pass": false,
+      "all_settled": true
+    },
+    "edge_drop": {
+      "d_30_60": 0.001764642177506777,
+      "d_60_90": 0.0008411922359843199,
+      "rel_60_90": 0.017272167087735078,
+      "observed_order": 0.3432779609159886,
+      "shrinking": true,
+      "within_tol": true,
+      "pass": true
+    },
+    "role": "report"
+  },
+  "xpbd/springs": {
+    "drape_coefficient": {
+      "d_30_60": 0.1584426628544553,
+      "d_60_90": 0.051328752089123866,
+      "rel_60_90": 0.48042281301896533,
+      "observed_order": 1.0098584462717795,
+      "shrinking": true,
+      "within_tol": false,
+      "pass": false,
+      "all_settled": true
+    },
+    "edge_drop": {
+      "d_30_60": 0.0034925310682743516,
+      "d_60_90": 0.001225589234828725,
+      "rel_60_90": 0.022904037558226478,
+      "observed_order": 0.8736184309034041,
+      "shrinking": true,
+      "within_tol": false,
+      "pass": false
+    },
+    "role": "report"
+  },
+  "xpbd_vs_reference_n90": {
+    "xpbd": 0.32423025374354497,
+    "reference": 0.3328675300138185,
+    "rel_diff": 0.025948088928694813,
+    "tol": 0.03,
+    "pass": true
+  }
+}

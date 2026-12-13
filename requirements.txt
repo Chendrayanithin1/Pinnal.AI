@@ -1,0 +1,5 @@
+# Phase 1 runtime + test deps (pinned; see CLAUDE.md supply-chain rules)
+warp-lang==1.20.0
+numpy==2.4.6
+matplotlib==3.11.2
+pytest==9.2.0

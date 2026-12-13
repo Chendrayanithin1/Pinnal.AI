@@ -1,0 +1,7 @@
+name,value,unit,source,status
+areal_density,0.18,kg/m^2,"180 GSM spec value (GSM/1000)",derived
+tensile_wale,400,N/m,"Phase 1 placeholder, order of magnitude for single-jersey cotton at small strain; replace in Phase 3",assumed
+tensile_course,150,N/m,"Phase 1 placeholder; jersey is more extensible along the course; replace in Phase 3",assumed
+shear,20,N/m,"Phase 1 placeholder (~0.4 gf/cm/deg, KES range for cotton knits); replace in Phase 3",assumed
+bending_wale,4.0e-6,N*m,"Phase 1 placeholder (~0.04 gf*cm^2/cm, KES range for cotton knits); replace in Phase 3",assumed
+bending_course,2.0e-6,N*m,"Phase 1 placeholder (~0.02 gf*cm^2/cm); replace in Phase 3",assumed

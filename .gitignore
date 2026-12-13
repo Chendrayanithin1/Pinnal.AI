@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Secrets: never commit
+.env
+.env.*
+*.key
+*.pem
+
+# Local tool config (machine-specific paths)
+.claude/settings.local.json
+.claude/launch.json
+
+# Scratch and large sim outputs
+scratch/
+results/**/frames/
+# run logs contain local machine paths (Warp banner)
+*.log
