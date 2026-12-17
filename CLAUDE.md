@@ -32,6 +32,8 @@ If you're unsure whether a file counts as backend or logic, ask before editing i
 - Explain each physics and numerical choice briefly, so the owner learns from the code. The owner has an ECE background, so skip the basics.
 - If you're unsure about a physics or numerical choice, stop and ask rather than guess.
 - Work outside that brief still follows the default rule above.
+- **Also covered (owner decision, 2026-12-16):** the capstone LLM work. That's the query → spec dataset, the base vs few-shot vs LoRA evaluation harness and the Colab LoRA training notebook, all in `src/pinnal/llm/` and `notebooks/`. The LLM still only produces a spec (hard rule 1).
+- **Also covered (owner decision, 2026-12-16):** the parameter-citation retrieval (RAG) system in `src/pinnal/rag/` and its scripts. It covers corpus ingest, local Ollama embeddings, hybrid search and the check that a passage contains the cited number. Retrieval proposes passages and a human writes `params/citations.csv`. The verifier gates every citation, and no LLM produces or edits a value or a quote.
 
 ## 2. Security: follow cloudflare/security-audit-skill strictly
 

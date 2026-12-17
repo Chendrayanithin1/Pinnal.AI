@@ -22,3 +22,22 @@ scratch/
 results/**/frames/
 # run logs contain local machine paths (Warp banner)
 *.log
+
+# web app
+web/node_modules/
+web/dist/
+
+# impeccable working material (decision pages, mocks, review captures)
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
+
+# Citation corpus: the papers are open access but their licences are unverified, so the PDFs
+# are not redistributed. corpus/manifest.json pins each by URL + sha256; fetch them with
+#   python scripts/fetch_corpus.py
+# The built index (corpus/index/) is committed because the API reads it at startup.
+corpus/pdf/
+
+# machine-specific caches and crash dumps
+.impeccable/hook.cache.json
+*.stackdump

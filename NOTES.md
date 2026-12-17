@@ -6,10 +6,11 @@ Decisions, open questions and parameter sources, newest first within each sectio
 
 | Phase | State |
 |---|---|
-| 1 Cloth solver | acceptance checks pass; awaiting commit (see "Phase 1 results") |
-| 2 Virtual tests | not started |
-| 2b Water tests | planned (amendment 2026-12-06) |
-| 3–6 | not started |
+| 1 Cloth solver | done, committed (see "Phase 1 results") |
+| 2 Virtual tests (Cusick, stretch, cantilever) | done; Poisson membrane model added 2026-12-16 |
+| 2b Water tests (wicking) | done |
+| Capstone app (API, web, LLM, catalogue of 9, citations) | demo-ready; precomputed results for all 9 fabrics (2026-12-17) |
+| Calibration against real swatches | not started |
 
 ## Decisions
 
@@ -143,3 +144,40 @@ The semi-implicit (undamped) limit is the dt at which the run blows up, bisected
 - A 90×90 drape takes about 4 minutes with semi-implicit Euler (81 substeps per 2 ms frame) and about 3 minutes with XPBD at 40 substeps.
 - About 10 s of simulated time is needed to settle.
 - A GPU would mainly help Phase 4, where calibration runs many drapes.
+
+## Deferred until after 2026-12-17 (owner request, 2026-12-13)
+
+- **n=120 drape convergence run.** This is the final A2 check: the finest three meshes, 60/90/120, with the 2% limit. Run it with `python scripts/phase1/convergence.py` (without `--skip-120`). Until then, A2 shows the 30/60/90 view only and is not final.
+- **The full slow test suite** (`pytest -m slow`), which includes the same n=120 run.
+- Remaining checks run one at a time, with a time estimate given before each.
+
+## Poisson contraction: orthotropic membrane term (owner decisions, 2026-12-16)
+
+- **The gap.** With angle-based shear (Phase 2), uniaxial stretch kept the cell corners square and nothing coupled tension to lateral contraction, so the lattice's Poisson ratio was 0. The 50 mm free-edge strip stayed 50.0 mm wide at 60%, and the force matched the input T(ε) to 10⁻⁶: the stretch "test" returned its own input.
+- **Model (owner choice: orthotropic membrane, not tuned cross springs or an ad-hoc lateral force).** ψ = Ψ_c(ε_c) + Ψ_w(ε_w) + λ ε_c ε_w + G γ²/2 per area. The λ term lives on the existing shear corners (E = λ h²/4 · ε_c ε_w per corner, using that corner's own course and wale edges), so the mesh doesn't change. Derivation and closed form are in `cloth/material.py`.
+- **Meaning of the inputs (owner choice).** `tension_curves.csv` holds **free-edge EN 14704-1 curves**, the thing a lab measures. One new parameter per fabric, `poisson_wale` (ν_w, width strain / length strain under a wale pull). The solver's internal law is Ψ'(ε) = T(ε) + (λ²/K_other) ε, which makes an ideal uniform free-edge pull reproduce T exactly at every strain (the lateral edge sits in the linear compression branch). Closed form: K_c = S_c S_w / (S_w − S_c ν_w²), λ = ν_w K_c, K_w = S_w + ν_w λ. Consequences: ν_c = ν_w S_c / S_w (Maxwell reciprocity automatically), λ² < K_c K_w (positive-definite energy), and validity needs S_w > S_c ν_w².
+- **Values (owner choice, assumed):** cotton jersey 0.6, cotton-elastane 0.5, polyester interlock 0.4. These are placeholders pending measured strip widths.
+- **Stretch test grips** (`virtual_tests/stretch.py`): `clamped` is the real test, `roller` (ends slide sideways) is the validation, `lock` checks the internal law. Roller must reproduce T(ε) and the width (1 − ν ε) w₀; clamped is computed. The grips stop the ends contracting, so the strip necks into an hourglass and needs a little more force than T. The precompute stores the clamped curves, the roller check and the strip shape at every step for the app.
+- **Tests** (`tests/test_membrane.py`): closed form and reciprocity; ν = 0 changes nothing; coupling force = −∇E by finite differences; roller reproduces T within 0.2% and the width within 0.05 mm (wale and course); lock reproduces the internal law; clamped is an hourglass and stiffer than T but within 30%; XPBD refuses λ > 0.
+- **XPBD** raises `NotImplementedError` when ν > 0. λ ε_c ε_w is indefinite on its own, so it isn't a valid XPBD constraint (it would need a combined per-corner membrane constraint). Every virtual test uses semi-implicit Euler.
+- **Knock-on:** the membrane applies to drape too, so drape results computed before 2026-12-16 are stale. Re-run every drape on the new model (about 78 min each on this laptop, measured; one at a time).
+- **Open:** ν is constant, but real knits change ν with strain. A strain-dependent coupling, and recovery/hysteresis (EN 14704-1 cycling, yarn friction), are later steps.
+
+## Catalogue: 3 → 9 knits, and parameter citations (owner decisions, 2026-12-16)
+- **New fabrics** (`catalog/fabrics.json`, `params/*.csv`): 1x1 rib 95/5 cotton-elastane 220 GSM, cotton pique 200, brushed fleece 60/40 cotton-polyester 300, French terry 95/5 cotton-elastane 340, cotton-modal jersey 50/50 160, polyester-elastane jersey 90/10 180. Attribute scores, shear, bending, wicking and capacity are `assumed` placeholders chosen by analogy with the V0 fabrics (reasons in each row's source). None is precomputed yet; each needs a drape + stretch + wicking run, one at a time. They have no `poisson_wale` row, so they get ν = 0 until the owner picks values.
+- **Cited stretch points:** the rib's and French terry's 10/15/20 % tension points are derived from Idris et al. 2024 (JFBI 17(1), Table 5, samples R1 and T1). That paper measured an ASTM D4964 loop 75 mm wide, so two plies carry the load: per-ply tension = load / (2 × 0.075 m) = load × 6.667 N/m (owner's choice). The paper's samples weigh 247 and 348 GSM, against 220 and 340 here. Points above 20 % stay assumed.
+- **Not yet applied:** the owner also approved replacing cotton_elastane_200's 10–20 % points with Idris S1 (95/5 single jersey). That's held back so the drape in progress isn't changed mid-run. It changes a precomputed fabric, so its stretch and drape must be re-run afterwards.
+- **Citations** (`params/citations.csv`, `src/pinnal/rag/`): a citation is shown only if `rag/verify.py` passes. The quote must be in the indexed passage, the number in the quote, and number × factor must equal the parameter within 0.5 %. 12 rows, all verified. Corpus: 4 open-access PDFs in `corpus/pdf`, sha256-pinned in `corpus/manifest.json`. Four more approved papers (Assefa 2020, Kim 2023, Beltwide 2002, Chatterjee 2014) block automated download; the owner has to fetch them by hand.
+- **LLM lists:** `STRUCTURES` gains pique, fleece and french_terry, and `FIBRES` gains modal (owner decision, reversing the earlier "catalogue-only" choice). `data/llm/*` was regenerated: new phrasings for the new knits and modal, fleece and French terry never "lightweight" (240–350 GSM), and gold fabrics now ranked over all 9. **Earlier base / few-shot / LoRA numbers were measured on the old prompt and test set and aren't comparable; re-upload `data/llm/*` to Colab and retrain the LoRA.**
+- **Tests:** catalogue, matcher and API tests now hold for any number of fabrics. For example, sportswear must pick a polyester-containing fabric rather than one fixed id (with 9 fabrics the polyester-elastane jersey wins).
+- **Ollama on this laptop (2026-12-17):** Ollama 0.40.17 turns its Vulkan GPU backend on by default. The GeForce MX250 lacks 16-bit storage, so every model load crashed (`0xe06d7363`), chat included. Fixed by setting the user environment variable `OLLAMA_VULKAN=0` and restarting Ollama, so it runs on the CPU again. After that the citation index was rebuilt with nomic-embed-text: 204 chunks, 768-dim, hybrid search.
+- **Precompute, 2026-12-17:** all 9 fabrics have drape, stretch and wicking results on the Poisson membrane model. Drape coefficients: fleece 0.500, French terry 0.420, pique 0.418, cotton-elastane (S1) 0.338, rib 0.321, cotton-modal 0.297, poly-elastane 0.292. Runs took 31–59 min each.
+
+## Security review, capstone push (security-audit skill, guidance mode, 2026-12-17)
+
+Scope: the API (`src/pinnal/api/app.py`), citation retrieval (`src/pinnal/rag/`, `scripts/rag_*.py`, `scripts/fetch_corpus.py`), how the web app renders citation passages, and the commit set. **No confirmed findings.**
+- **Path handling:** `/api/fabrics/{id}` allowlists the id against the catalogue before building any path. Corpus loading refuses files that aren't in the manifest, have a changed sha256, escape `corpus/`, or exceed 30 MB / 200 pages. `fetch_corpus.py` checks the destination path, caps downloads at 30 MB and keeps a file only if its sha256 matches.
+- **Untrusted text (prompt injection, XSS):** retrieved passages never reach the LLM, so no model reads them. React renders them as text in `<pre>` (there is no `dangerouslySetInnerHTML` in `web/src`), so a passage can't inject HTML. Citations are written by a person and checked by the verifier.
+- **Resource limits:** queries are capped at 1000 characters, and the LLM call has a 90 s timeout. The API binds to 127.0.0.1, and CORS allows only the dev origin.
+- **Commit set:** a scan found no secrets, keys, tokens, email addresses or local user paths. `.env*`, logs, crash dumps and machine caches are gitignored. The corpus PDFs stay out of git because their licences are unverified.
+- **Hardening note (not a vulnerability):** `/api/query` has no rate limit. That's fine for a localhost demo, but add one before exposing the API beyond the laptop.
