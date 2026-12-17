@@ -1,0 +1,14 @@
+{
+  "name": "stretch_wale",
+  "test": "stretch",
+  "description": "EN 14704-1 Method A geometry (50 x 100 mm), wale direction, loading curve to 60%, placeholder J-curve",
+  "params": "params/phase1_placeholder.csv",
+  "tension_curve": {"file": "params/tension_curves.csv", "id": "placeholder_jersey"},
+  "direction": "wale",
+  "width_mm": 50.0,
+  "gauge_mm": 100.0,
+  "h_mm": 2.5,
+  "max_extension_pct": 60,
+  "step_pct": 1,
+  "lateral_lock": true
+}

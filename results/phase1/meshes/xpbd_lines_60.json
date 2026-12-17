@@ -1,0 +1,8 @@
+{
+  "bending": "lines",
+  "drape_coefficient": 0.33661939954411796,
+  "integrator": "xpbd",
+  "n": 60,
+  "params": "params/phase1_placeholder.csv (all assumed)",
+  "settled": true
+}

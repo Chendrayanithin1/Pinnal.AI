@@ -9,7 +9,7 @@ from pinnal.cloth.acceptance import dt_critical, xpbd_large_step_check
 
 
 def main():
-    rows = [dt_critical(n, b) for n in (30, 60, 90) for b in ("springs", "dihedral")]
+    rows = [dt_critical(n, b) for n in (30, 60, 90) for b in ("springs", "lines")]
     with open(OUT / "timestep.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()

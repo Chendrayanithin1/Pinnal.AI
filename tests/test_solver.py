@@ -6,7 +6,7 @@ import warp as wp
 
 from pinnal import device as dev
 from pinnal.cloth import forces
-from pinnal.cloth.energy import dihedral_angles, hinge_energy, spring_energy
+from pinnal.cloth.energy import dihedral_angles, hinge_energy, shear_energy, spring_energy
 from pinnal.cloth.integrators.xpbd import color_order, greedy_color
 from pinnal.cloth.material import Material, NumericalParams, build_constants
 from pinnal.cloth.mesh import make_grid
@@ -23,10 +23,16 @@ def _kernel_forces(x, pairs, k, rest, hinges, hk, hr):
     vw = wp.zeros(n, dtype=V3, device=D)
     f = wp.zeros(n, dtype=V3, device=D)
     if len(pairs):
-        wp.launch(forces.spring_forces, len(pairs), [
+        m = len(pairs)
+        wp.launch(forces.spring_forces, m, [
             xw, vw, wp.array(pairs.astype(np.int32), dtype=wp.vec2i, device=D),
             wp.array(k, dtype=wp.float64, device=D), wp.array(rest, dtype=wp.float64, device=D),
-            wp.zeros(len(pairs), dtype=wp.float64, device=D), f], device=D)
+            wp.zeros(m, dtype=wp.float64, device=D),
+            wp.array(-np.ones(m, np.int32), dtype=int, device=D),  # all linear
+            wp.zeros(m, dtype=wp.float64, device=D),
+            wp.array([0], dtype=int, device=D), wp.array([1], dtype=int, device=D),
+            wp.array([1.0], dtype=wp.float64, device=D), wp.array([1.0], dtype=wp.float64, device=D),
+            f], device=D)
     if len(hinges):
         wp.launch(forces.hinge_forces, len(hinges), [
             xw, wp.array(hinges.astype(np.int32), dtype=wp.vec4i, device=D),
@@ -39,17 +45,24 @@ def _perturbed(mesh, scale, seed=0):
     return mesh.positions + rng.normal(0, scale, mesh.positions.shape)
 
 
-@pytest.mark.parametrize("kind", ["springs", "hinges"])
+@pytest.mark.parametrize("kind", ["springs", "hinges", "shear"])
 def test_forces_are_minus_energy_gradient(kind):
     m = make_grid(5, 0.04)
     c = build_constants(m, MAT, NumericalParams())
     x = _perturbed(m, 0.3 * m.h)
     if kind == "springs":
-        pairs = np.concatenate([m.struct, m.shear, m.bend])
-        k = np.concatenate([c.struct_k, c.shear_k, c.bend_k])
-        rest = np.concatenate([c.struct_rest, c.shear_rest, c.bend_rest])
+        pairs = np.concatenate([m.struct, m.bend])
+        k = np.concatenate([c.struct_k, c.bend_k])
+        rest = np.concatenate([c.struct_rest, c.bend_rest])
         F = _kernel_forces(x, pairs, k, rest, np.zeros((0, 4)), [], [])
         E = lambda y: spring_energy(y, pairs, k, rest)
+    elif kind == "shear":
+        f = wp.zeros(len(x), dtype=V3, device=D)
+        wp.launch(forces.shear_forces, len(m.shear_corners), [
+            wp.array(x, dtype=V3, device=D), wp.array(m.shear_corners.astype(np.int32), dtype=wp.vec3i, device=D),
+            wp.array(c.shear_corner_k, dtype=wp.float64, device=D), f], device=D)
+        F = f.numpy()
+        E = lambda y: shear_energy(y, m, c)
     else:
         F = _kernel_forces(x, np.zeros((0, 2)), [], [], m.hinges, c.hinge_k, c.hinge_rest)
         E = lambda y: hinge_energy(y, m.hinges, c.hinge_k, c.hinge_rest)
@@ -67,9 +80,9 @@ def test_forces_are_minus_energy_gradient(kind):
 def test_zero_force_at_rest():
     m = make_grid(6, 0.1)
     c = build_constants(m, MAT, NumericalParams())
-    pairs = np.concatenate([m.struct, m.shear, m.bend])
-    k = np.concatenate([c.struct_k, c.shear_k, c.bend_k])
-    rest = np.concatenate([c.struct_rest, c.shear_rest, c.bend_rest])
+    pairs = np.concatenate([m.struct, m.bend])
+    k = np.concatenate([c.struct_k, c.bend_k])
+    rest = np.concatenate([c.struct_rest, c.bend_rest])
     F = _kernel_forces(m.positions, pairs, k, rest, m.hinges, c.hinge_k, c.hinge_rest)
     assert np.abs(F).max() < 1e-12
 
@@ -101,7 +114,8 @@ def test_pinned_points_do_not_move(integrator):
 
 def test_greedy_coloring_is_valid():
     m = make_grid(9, 0.1)
-    for cons in (np.concatenate([m.struct, m.shear, m.bend]), m.hinges):
+    for cons in (np.concatenate([m.struct, m.bend]), m.hinges, m.shear_corners,
+                 np.stack([m.bend[:, 0], m.bend_mid, m.bend[:, 1]], 1)):
         colors = greedy_color(cons)
         order, groups = color_order(colors)
         for off, cnt in groups:

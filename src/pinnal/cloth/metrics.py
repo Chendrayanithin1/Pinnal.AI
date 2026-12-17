@@ -13,6 +13,12 @@ def projected_area(x: np.ndarray, triangles: np.ndarray, pixel: float = 0.25e-3)
     Overlapping folds count once, as in the real shadow. Error is about one pixel along the
     outline (~0.25 mm by default).
     """
+    img, _, _ = shadow_image(x, triangles, pixel)
+    return float(img.sum()) * pixel * pixel
+
+
+def shadow_image(x: np.ndarray, triangles: np.ndarray, pixel: float = 0.25e-3):
+    """Rasterised xy shadow. Returns (boolean image indexed [ix, iy], lower-left corner, pixel)."""
     xy = x[:, :2]
     lo = xy.min(axis=0) - 2 * pixel
     hi = xy.max(axis=0) + 2 * pixel
@@ -33,7 +39,54 @@ def projected_area(x: np.ndarray, triangles: np.ndarray, pixel: float = 0.25e-3)
         l2 = ((cy - ay) * (X - cx) + (ax - cx) * (Y - cy)) / det
         inside = (l1 >= 0) & (l2 >= 0) & (l1 + l2 <= 1)
         img[i0:i1, j0:j1] |= inside
-    return float(img.sum()) * pixel * pixel
+    return img, lo, pixel
+
+
+def outline_radius(x: np.ndarray, triangles: np.ndarray, bins: int = 360, center=(0.0, 0.0),
+                   pixel: float = 0.25e-3) -> np.ndarray:
+    """Shadow outline as r(theta): the largest radius of the shadow in each of `bins` sectors."""
+    img, lo, pixel = shadow_image(x, triangles, pixel)
+    ix, iy = np.nonzero(img)
+    px = lo[0] + (ix + 0.5) * pixel - center[0]
+    py = lo[1] + (iy + 0.5) * pixel - center[1]
+    sector = ((np.arctan2(py, px) + np.pi) / (2 * np.pi) * bins).astype(int) % bins
+    r = np.zeros(bins)
+    np.maximum.at(r, sector, np.hypot(px, py))
+    return r
+
+
+def count_peaks(r: np.ndarray, prominence_frac: float = 0.2, smooth: int = 5) -> int:
+    """Number of peaks of a closed (circular) profile whose topographic prominence is at least
+    `prominence_frac` of the profile's range. A peak's prominence is its height above the
+    higher of the two lowest points you must pass to reach higher ground on either side."""
+    n = len(r)
+    if smooth > 1:
+        k = np.ones(smooth) / smooth
+        r = np.convolve(np.concatenate([r[-smooth:], r, r[:smooth]]), k, "same")[smooth:-smooth]
+    span = r.max() - r.min()
+    if span <= 0:
+        return 0
+    peaks = 0
+    for i in range(n):
+        if not (r[i] > r[i - 1] and r[i] >= r[(i + 1) % n]):
+            continue
+        lowest = []
+        for step in (-1, 1):
+            low, j = r[i], i
+            for _ in range(n - 1):
+                j = (j + step) % n
+                if r[j] > r[i]:
+                    break
+                low = min(low, r[j])
+            lowest.append(low)
+        if r[i] - max(lowest) >= prominence_frac * span:
+            peaks += 1
+    return peaks
+
+
+def fold_count(x: np.ndarray, mesh: ClothMesh, prominence_frac: float = 0.2) -> int:
+    """Number of drape nodes (folds) seen in the shadow outline."""
+    return count_peaks(outline_radius(x, mesh.triangles), prominence_frac)
 
 
 def drape_coefficient(x: np.ndarray, mesh: ClothMesh, disc_radius: float) -> float:

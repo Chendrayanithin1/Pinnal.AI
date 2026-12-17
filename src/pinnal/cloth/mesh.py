@@ -39,8 +39,10 @@ class ClothMesh:
     struct: np.ndarray  # (s, 2)
     struct_dir: np.ndarray  # (s,) COURSE or WALE
     struct_width: np.ndarray  # (s,) tributary width (m)
-    shear: np.ndarray  # (d, 2)
-    bend: np.ndarray  # (b, 2) skip-one springs
+    shear: np.ndarray  # (d, 2) cell diagonals (legacy shear springs, no longer used by the solver)
+    shear_corners: np.ndarray  # (4*cells, 3): (course-edge end, corner, wale-edge end)
+    bend: np.ndarray  # (b, 2) skip-one springs (ends of a grid-line triple)
+    bend_mid: np.ndarray  # (b,) middle node of the same triple (grid-line bending)
     bend_dir: np.ndarray  # (b,) direction of the curvature they resist
     bend_width: np.ndarray  # (b,) tributary width (m)
     hinges: np.ndarray  # (e, 4): edge v0->v1 (as wound in tri 1), opposite v2 (tri 1), v3 (tri 2)
@@ -67,23 +69,28 @@ def make_grid(
     size: float,
     center: tuple[float, float, float] = (0.0, 0.0, 0.0),
     disc_radius: float | None = None,
+    ny: int | None = None,
 ) -> ClothMesh:
-    """Build an n x n node grid spanning `size` metres, optionally masked to a disc.
+    """Build an n x ny node grid (ny defaults to n) with spacing h = size/(n-1), centred on
+    `center`, optionally masked to a disc. Cells are always square, so a strip of width
+    `size` along x and length (ny-1)*h along y is make_grid(n, size, ny=...).
 
     With `disc_radius`, a cell is kept only if all four corners lie inside the disc.
     """
-    if n < 3:
+    nx = n
+    ny = n if ny is None else ny
+    if nx < 3 or ny < 3:
         raise ValueError("need at least 3 nodes per side")
-    h = size / (n - 1)
-    ii, jj = np.meshgrid(np.arange(n), np.arange(n), indexing="ij")
-    x = center[0] - size / 2 + ii * h
-    y = center[1] - size / 2 + jj * h
-    inside = np.ones((n, n), bool)
+    h = size / (nx - 1)
+    ii, jj = np.meshgrid(np.arange(nx), np.arange(ny), indexing="ij")
+    x = center[0] - (nx - 1) * h / 2 + ii * h
+    y = center[1] - (ny - 1) * h / 2 + jj * h
+    inside = np.ones((nx, ny), bool)
     if disc_radius is not None:
         inside = (x - center[0]) ** 2 + (y - center[1]) ** 2 <= disc_radius**2 * (1 + 1e-12)
 
-    cell = inside[:-1, :-1] & inside[1:, :-1] & inside[1:, 1:] & inside[:-1, 1:]  # (n-1, n-1)
-    used = np.zeros((n, n), bool)
+    cell = inside[:-1, :-1] & inside[1:, :-1] & inside[1:, 1:] & inside[:-1, 1:]  # (nx-1, ny-1)
+    used = np.zeros((nx, ny), bool)
     used[:-1, :-1] |= cell
     used[1:, :-1] |= cell
     used[1:, 1:] |= cell
@@ -91,7 +98,7 @@ def make_grid(
     if not used.any():
         raise ValueError("mask removed every cell")
 
-    idx = -np.ones((n, n), np.int64)
+    idx = -np.ones((nx, ny), np.int64)
     idx[used] = np.arange(used.sum())
     grid_ij = np.stack([ii[used], jj[used]], axis=1)
     positions = np.stack([x[used], y[used], np.full(used.sum(), center[2])], axis=1)
@@ -116,7 +123,7 @@ def make_grid(
     np.add.at(vertex_area, tris.ravel(), np.repeat(tri_area / 3.0, 3))
 
     def cell_ok(i, j):
-        ok = (i >= 0) & (j >= 0) & (i < n - 1) & (j < n - 1)
+        ok = (i >= 0) & (j >= 0) & (i < nx - 1) & (j < ny - 1)
         out = np.zeros(np.shape(i), bool)
         out[ok] = cell[i[ok], j[ok]]
         return out
@@ -138,31 +145,39 @@ def make_grid(
     struct_dir = np.concatenate([np.full(len(sx), COURSE), np.full(len(sy), WALE)])
     struct_width = np.concatenate([wx, wy])
 
-    # --- shear springs: both diagonals of every cell ---
+    # --- shear springs: both diagonals of every cell (legacy, kept for reference) ---
     shear = np.concatenate([np.stack([a, c], 1), np.stack([b, d], 1)])
+    # --- shear corners: (course-edge end, corner, wale-edge end) at each corner of each cell ---
+    # a=(i,j) b=(i+1,j) c=(i+1,j+1) d=(i,j+1); course edges a-b, d-c; wale edges a-d, b-c
+    shear_corners = np.concatenate([
+        np.stack([b, a, d], 1),
+        np.stack([a, b, c], 1),
+        np.stack([d, c, b], 1),
+        np.stack([c, d, a], 1),
+    ])
 
     # --- skip-one bending springs: need both underlying structural springs ---
     sx_map = {tuple(sorted(p)): w for p, w in zip(map(tuple, sx), wx)}
     sy_map = {tuple(sorted(p)): w for p, w in zip(map(tuple, sy), wy)}
-    bends, bdir, bw = [], [], []
-    for i in range(n - 2):
-        for j in range(n):
+    bends, bmid, bdir, bw = [], [], [], []
+    for i in range(nx - 2):
+        for j in range(ny):
             p0, p1, p2 = idx[i, j], idx[i + 1, j], idx[i + 2, j]
             if min(p0, p1, p2) < 0:
                 continue
             w1 = sx_map.get(tuple(sorted((p0, p1))))
             w2 = sx_map.get(tuple(sorted((p1, p2))))
             if w1 is not None and w2 is not None:
-                bends.append((p0, p2)); bdir.append(COURSE); bw.append(0.5 * (w1 + w2))
-    for i in range(n):
-        for j in range(n - 2):
+                bends.append((p0, p2)); bmid.append(p1); bdir.append(COURSE); bw.append(0.5 * (w1 + w2))
+    for i in range(nx):
+        for j in range(ny - 2):
             p0, p1, p2 = idx[i, j], idx[i, j + 1], idx[i, j + 2]
             if min(p0, p1, p2) < 0:
                 continue
             w1 = sy_map.get(tuple(sorted((p0, p1))))
             w2 = sy_map.get(tuple(sorted((p1, p2))))
             if w1 is not None and w2 is not None:
-                bends.append((p0, p2)); bdir.append(WALE); bw.append(0.5 * (w1 + w2))
+                bends.append((p0, p2)); bmid.append(p1); bdir.append(WALE); bw.append(0.5 * (w1 + w2))
     bend = np.array(bends, np.int64).reshape(-1, 2)
 
     # --- hinges from triangle adjacency ---
@@ -196,7 +211,9 @@ def make_grid(
         struct_dir=struct_dir,
         struct_width=struct_width,
         shear=shear.astype(np.int64),
+        shear_corners=shear_corners.astype(np.int64),
         bend=bend,
+        bend_mid=np.array(bmid, np.int64),
         bend_dir=np.array(bdir, np.int64),
         bend_width=np.array(bw, float),
         hinges=np.array(hinges, np.int64).reshape(-1, 4),

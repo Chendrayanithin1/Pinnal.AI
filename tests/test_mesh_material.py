@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from pinnal.cloth.energy import dihedral_angles, hinge_energy, spring_energy
+from pinnal.cloth.energy import dihedral_angles, hinge_energy, shear_energy, spring_energy
 from pinnal.cloth.material import Material, NumericalParams, build_constants, load_param_table, material_from_table
 from pinnal.cloth.mesh import COURSE, DIAGONAL, WALE, make_grid
 
@@ -26,6 +26,32 @@ def test_full_grid_counts():
     # interior edges = all edges - boundary edges; all edges = struct + one diagonal per cell
     assert len(m.hinges) == len(m.struct) + cells - 4 * (n - 1)
     assert m.total_area == pytest.approx(0.4**2)
+
+
+def test_rectangular_strip_counts_and_geometry():
+    nx, ny, w = 6, 21, 0.05
+    m = make_grid(nx, w, ny=ny)
+    h = w / (nx - 1)
+    assert m.h == pytest.approx(h)
+    assert m.n_vertices == nx * ny
+    assert len(m.triangles) == 2 * (nx - 1) * (ny - 1)
+    assert len(m.struct) == (nx - 1) * ny + nx * (ny - 1)
+    assert m.total_area == pytest.approx(w * (ny - 1) * h)
+    span = m.positions.max(axis=0) - m.positions.min(axis=0)
+    assert span[0] == pytest.approx(w) and span[1] == pytest.approx((ny - 1) * h)
+    assert np.allclose(m.positions[:, :2].mean(axis=0), 0.0)
+    # same continuum mapping on a strip: uniaxial strain along y gives 0.5*K_wale*eps^2 per area
+    c = build_constants(m, MAT, NUM)
+    x = m.positions.copy()
+    x[:, 1] *= 1.001
+    E = spring_energy(x, m.struct, c.struct_k, c.struct_rest) + shear_energy(x, m, c)
+    assert E / m.total_area == pytest.approx(0.5 * MAT.tensile_wale * 1e-6, rel=1e-3)
+
+
+def test_square_grid_unchanged_by_rect_support():
+    a = make_grid(7, 0.3)
+    b = make_grid(7, 0.3, ny=7)
+    assert np.array_equal(a.positions, b.positions) and np.array_equal(a.hinges, b.hinges)
 
 
 def test_direction_tags():
@@ -72,7 +98,7 @@ def test_mass_and_tensile_stiffness_resolution_independent(n):
     eps = 1e-3
     x = m.positions.copy()
     x[:, 0] *= 1 + eps
-    E = spring_energy(x, m.struct, c.struct_k, c.struct_rest) + spring_energy(x, m.shear, c.shear_k, c.shear_rest)
+    E = spring_energy(x, m.struct, c.struct_k, c.struct_rest) + shear_energy(x, m, c)
     assert E / (L * L) == pytest.approx(0.5 * MAT.tensile_course * eps**2, rel=1e-3)
 
 
@@ -84,7 +110,7 @@ def test_shear_stiffness(n):
     gam = 1e-3
     x = m.positions.copy()
     x[:, 0] += gam * x[:, 1]  # simple shear
-    E = spring_energy(x, m.struct, c.struct_k, c.struct_rest) + spring_energy(x, m.shear, c.shear_k, c.shear_rest)
+    E = spring_energy(x, m.struct, c.struct_k, c.struct_rest) + shear_energy(x, m, c)
     assert E / (L * L) == pytest.approx(0.5 * MAT.shear * gam**2, rel=1e-2)
 
 
@@ -122,6 +148,25 @@ def test_param_table_requires_source_and_status(tmp_path):
         load_param_table(bad)
 
 
-def test_material_rejects_k_below_g():
+def test_material_rejects_nonpositive_values():
     with pytest.raises(ValueError):
-        Material(0.18, 10.0, 10.0, 20.0, 1e-6, 1e-6)
+        Material(0.18, 10.0, 10.0, 0.0, 1e-6, 1e-6)
+    Material(0.18, 10.0, 10.0, 20.0, 1e-6, 1e-6)  # K < G is fine now: shear doesn't touch tension
+
+
+@pytest.mark.parametrize("strain", [0.2, 0.6])
+def test_angle_shear_is_decoupled_from_stretch_and_bending(strain):
+    """Large uniaxial or biaxial stretch and a cylindrical bend keep cell corners square:
+    zero shear energy (the diagonal springs this replaced added tension here)."""
+    m = make_grid(9, 0.1)
+    c = build_constants(m, MAT, NUM)
+    x = m.positions.copy()
+    x[:, 1] *= 1 + strain
+    assert shear_energy(x, m, c) == pytest.approx(0.0, abs=1e-20)
+    x[:, 0] *= 1 + 0.5 * strain
+    assert shear_energy(x, m, c) == pytest.approx(0.0, abs=1e-20)
+    y = m.positions.copy()
+    R = 0.05
+    phi = y[:, 1] / R
+    y[:, 1], y[:, 2] = R * np.sin(phi), R * (1 - np.cos(phi))
+    assert shear_energy(y, m, c) == pytest.approx(0.0, abs=1e-20)

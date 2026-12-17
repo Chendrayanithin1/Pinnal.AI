@@ -1,4 +1,6 @@
-"""A2: drape convergence 30 -> 60 -> 90 on the Cusick geometry.
+"""A2: drape convergence on the Cusick geometry. The reference runs at 30/60/90/120 and is
+checked on its finest three meshes (n=120 added 2026-12-13, owner decision); the other
+configurations run at 30/60/90 for comparison.
 
 Writes results/phase1/convergence.{csv,json,png}, per-run shadow images, and a glTF
 mesh plus metrics JSON per run (results/phase1/meshes/) for any frontend.
@@ -13,17 +15,18 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from _common import OUT
-from pinnal.cloth.acceptance import PROFILE_BINS, REFERENCE, convergence_verdict, drape_run, xpbd_vs_reference
+from pinnal.cloth.acceptance import (PROFILE_BINS, REFERENCE, REFERENCE_MESHES, convergence_verdict, drape_run,
+                                     xpbd_vs_reference)
 from pinnal.export import write_glb, write_metrics
 
 # reference (must pass) first; XPBD is the fast solver checked against it; springs for comparison
-CONFIGS = [REFERENCE, ("xpbd", "dihedral"), ("xpbd", "springs")]
+CONFIGS = [REFERENCE, ("xpbd", "lines"), ("semi_implicit", "dihedral")]  # dihedral: shows the old bias
 
 
-def main(configs=CONFIGS):
+def main(configs=CONFIGS, reference_meshes=REFERENCE_MESHES):
     runs = []
     for integ, bend in configs:
-        for n in (30, 60, 90):
+        for n in (reference_meshes if (integ, bend) == REFERENCE else (30, 60, 90)):
             r = drape_run(n, integ, bend)
             print(f"{integ}/{bend} n={n}: DC={r['drape_coefficient']:.4f} settled={r['settled']} t={r['sim_time']:.1f}s",
                   flush=True)
@@ -52,14 +55,18 @@ def main(configs=CONFIGS):
     verdicts = {}
     for integ, bend in configs:
         sel = {r["n"]: r for r in runs if r["integrator"] == integ and r["bending"] == bend and not r["self_collision"]}
-        v = convergence_verdict({n: sel[n]["drape_coefficient"] for n in (30, 60, 90)})
-        edge = convergence_verdict({n: float(sel[n]["profile"][-1]) for n in (30, 60, 90)})
-        v["all_settled"] = all(sel[n]["settled"] for n in (30, 60, 90))
+        v = convergence_verdict({n: s["drape_coefficient"] for n, s in sel.items()})
+        edge = convergence_verdict({n: float(s["profile"][-1]) for n, s in sel.items()})
+        v["all_settled"] = all(s["settled"] for s in sel.values())
+        if (integ, bend) == REFERENCE:  # the brief's original 30/60/90 view, for the record
+            v["original_30_60_90"] = convergence_verdict({n: sel[n]["drape_coefficient"] for n in (30, 60, 90)})
+            if 120 not in sel:
+                v["pending"] = "n=120 run deferred (owner, 2026-12-13); the A2 pass check (60/90/120) is not final"
         verdicts[f"{integ}/{bend}"] = {"drape_coefficient": v, "edge_drop": edge,
                                        "role": "reference (must pass)" if (integ, bend) == REFERENCE else "report"}
     dc90 = {(r["integrator"], r["bending"]): r["drape_coefficient"] for r in runs
             if r["n"] == 90 and not r["self_collision"]}
-    verdicts["xpbd_vs_reference_n90"] = xpbd_vs_reference(dc90[("xpbd", "dihedral")], dc90[REFERENCE])
+    verdicts["xpbd_vs_reference_n90"] = xpbd_vs_reference(dc90[("xpbd", "lines")], dc90[REFERENCE])
     (OUT / "convergence.json").write_text(json.dumps(verdicts, indent=2))
     print(json.dumps(verdicts, indent=2))
 
@@ -81,9 +88,10 @@ def main(configs=CONFIGS):
     fig.tight_layout()
     fig.savefig(OUT / "convergence.png", dpi=130)
 
-    fig, ax = plt.subplots(1, 3, figsize=(12, 4.2))
-    for a, r in zip(ax, sorted((r for r in runs if (r["integrator"], r["bending"]) == REFERENCE
-                                and not r["self_collision"]), key=lambda r: r["n"])):
+    ref_runs = sorted((r for r in runs if (r["integrator"], r["bending"]) == REFERENCE and not r["self_collision"]),
+                      key=lambda r: r["n"])
+    fig, ax = plt.subplots(1, len(ref_runs), figsize=(4 * len(ref_runs), 4.2))
+    for a, r in zip(ax, ref_runs):
         x, tri = r["x"], r["mesh"].triangles
         a.tripcolor(x[:, 0] * 1e3, x[:, 1] * 1e3, tri, x[:, 2] * 1e3, shading="gouraud", cmap="viridis")
         a.add_patch(plt.Circle((0, 0), 90, fill=False, color="w", lw=1))
@@ -96,5 +104,11 @@ def main(configs=CONFIGS):
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--skip-120", action="store_true",
+                    help="run the reference at 30/60/90 only (the n=120 run is long; it was deferred on 2026-12-13)")
+    args = ap.parse_args()
+    main(reference_meshes=(30, 60, 90) if args.skip_120 else REFERENCE_MESHES)
     sys.exit(0)

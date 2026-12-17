@@ -1,0 +1,93 @@
+{
+  "config": {
+    "bending": "lines",
+    "description": "ISO 9073-9 Option A drape, Phase 1 placeholder fabric (linear tension), mean of 5 seeded runs at n=60",
+    "include_noise_free": true,
+    "integrator": "semi_implicit",
+    "n": 60,
+    "name": "cusick_placeholder",
+    "noise_mm": 0.05,
+    "params": "params/phase1_placeholder.csv",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "test": "cusick"
+  },
+  "provenance": {
+    "deterministic": "bitwise on Warp's CPU backend; GPU float atomics are not bitwise-reproducible",
+    "git_commit": "a730fda8e8eda5a8d436466c8ce8f70f0b9cae9c",
+    "git_dirty": true,
+    "inputs_sha256": {
+      "config": "27c315cabc89263ce3aa8ec9df735df117b19c76a5eb5c598bd7cda52cb86fd8",
+      "params": "956555d6b4da6c310acfc5bd4d32e0b6c8c4c792c8ec2191d3de36615acc6aba"
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "python": "3.11.9",
+      "warp": "1.20.0"
+    }
+  },
+  "results": {
+    "all_settled": true,
+    "drape_coefficient_mean": 0.34990989336433975,
+    "drape_coefficient_sd": 0.0064179840325798,
+    "folds_per_run": [
+      9,
+      9,
+      10,
+      10,
+      9
+    ],
+    "integrator": "semi_implicit",
+    "n": 60,
+    "noise_free_drape_coefficient": 0.3576578709890376,
+    "runs": [
+      {
+        "drape_coefficient": 0.3576578709890376,
+        "folds": 10,
+        "seed": null,
+        "settled": true,
+        "sim_time_s": 9.839999999999955
+      },
+      {
+        "drape_coefficient": 0.34266716041135503,
+        "folds": 9,
+        "seed": 0,
+        "settled": true,
+        "sim_time_s": 9.899999999999975
+      },
+      {
+        "drape_coefficient": 0.3476020737684584,
+        "folds": 9,
+        "seed": 1,
+        "settled": true,
+        "sim_time_s": 10.060000000000029
+      },
+      {
+        "drape_coefficient": 0.35731717302136295,
+        "folds": 10,
+        "seed": 2,
+        "settled": true,
+        "sim_time_s": 9.679999999999902
+      },
+      {
+        "drape_coefficient": 0.35597223431927627,
+        "folds": 10,
+        "seed": 3,
+        "settled": true,
+        "sim_time_s": 10.000000000000009
+      },
+      {
+        "drape_coefficient": 0.3459908253012459,
+        "folds": 9,
+        "seed": 4,
+        "settled": true,
+        "sim_time_s": 9.719999999999915
+      }
+    ]
+  }
+}

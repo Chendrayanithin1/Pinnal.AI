@@ -46,7 +46,7 @@ def main():
     ap.add_argument("--scene", choices=["cusick", "sphere", "hang"], default="cusick")
     ap.add_argument("--n", type=int, default=30, help="grid nodes across the sheet")
     ap.add_argument("--integrator", choices=["xpbd", "semi_implicit"], default="xpbd")
-    ap.add_argument("--bending", choices=["dihedral", "springs"], default="dihedral")
+    ap.add_argument("--bending", choices=["lines", "dihedral", "springs"], default="lines")
     ap.add_argument("--seconds", type=float, default=4.0, help="simulated time")
     ap.add_argument("--self-collision", action="store_true")
     ap.add_argument("--save", help="write the final mesh as .glb")

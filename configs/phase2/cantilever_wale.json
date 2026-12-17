@@ -1,0 +1,10 @@
+{
+  "name": "cantilever_wale",
+  "test": "cantilever",
+  "description": "ASTM D1388 Option A cantilever, wale direction, Phase 1 placeholder fabric",
+  "params": "params/phase1_placeholder.csv",
+  "direction": "wale",
+  "segments": 60,
+  "width_cells": 4,
+  "richardson": true
+}

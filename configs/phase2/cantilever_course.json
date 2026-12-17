@@ -1,0 +1,10 @@
+{
+  "name": "cantilever_course",
+  "test": "cantilever",
+  "description": "ASTM D1388 Option A cantilever, course direction, Phase 1 placeholder fabric",
+  "params": "params/phase1_placeholder.csv",
+  "direction": "course",
+  "segments": 60,
+  "width_cells": 4,
+  "richardson": true
+}

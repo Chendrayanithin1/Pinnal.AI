@@ -22,13 +22,17 @@ from .sim import Simulator
 ROOT = Path(__file__).resolve().parents[3]
 PLACEHOLDER_PARAMS = ROOT / "params" / "phase1_placeholder.csv"
 UNDAMPED = NumericalParams(air_damping=0.0, spring_damping_ratio=0.0)
-# 20 substeps (hs = 0.1 ms): the A1 energy criteria pass; 10 substeps did not (see NOTES.md)
-XPBD_DT, XPBD_SUBSTEPS = 2e-3, 20
+# A1 energy runs: 40 substeps (hs = 0.05 ms), the same as drape. History (NOTES.md): with
+# dihedral bending, 10 substeps failed and 20 passed; with grid-line bending, 20 gave a
+# damped rise of 1.18e-6 (limit 1e-6), so it moved to 40 (2026-12-13).
+XPBD_DT, XPBD_SUBSTEPS = 2e-3, 40
 # Drape needs more: one Gauss-Seidel sweep per substep under-converges the stiff stretch
-# constraints on fine meshes. At 40 substeps XPBD's DC at n=90 is within 3% of the
-# semi-implicit reference (decision 2026-12-10, NOTES.md).
-XPBD_DRAPE_SUBSTEPS = 40
-REFERENCE = ("semi_implicit", "dihedral")  # A2 must-pass configuration
+# constraints on fine meshes (effective stiffness k/(1 + k hs^2 sum w)). 40 substeps met the
+# 3% tolerance with dihedral bending; with grid-line bending it gave 3.1%, so drape uses 80
+# (owner decision 2026-12-13, NOTES.md).
+XPBD_DRAPE_SUBSTEPS = 80
+REFERENCE_MESHES = (30, 60, 90, 120)  # 120 added 2026-12-13 (owner decision); check on 60/90/120
+REFERENCE = ("semi_implicit", "lines")  # A2 must-pass configuration (grid-line bending since 2026-12-13)
 XPBD_VS_REFERENCE_TOL = 0.03
 PROFILE_BINS = np.linspace(CUSICK_DISC_RADIUS, CUSICK_SPECIMEN_RADIUS, 7)
 
@@ -144,12 +148,12 @@ def xpbd_large_step_check(n: int, hs_values=(5e-5, 1e-4, 2e-4, 5e-4, 1e-3, 2e-3,
     s = hanging_sheet(n)
     mask = _away_from_pins(s.mesh, s.scene.pinned)
     probe = Simulator(s.mesh, mat, NumericalParams(), s.scene, integrator="semi_implicit", dt=1.0, substeps=1)
-    ref_sim = Simulator(s.mesh, mat, NumericalParams(), s.scene, integrator="semi_implicit", bending="dihedral",
+    ref_sim = Simulator(s.mesh, mat, NumericalParams(), s.scene, integrator="semi_implicit", bending="lines",
                         dt=0.5 * probe.stable_dt_estimate(), substeps=1, x0=s.x0)
     _, ref = _bulk_strain_run(ref_sim, s.mesh, mask, sim_time)
     out = []
     for hs in hs_values:
-        sim = Simulator(s.mesh, mat, NumericalParams(), s.scene, integrator="xpbd", bending="dihedral",
+        sim = Simulator(s.mesh, mat, NumericalParams(), s.scene, integrator="xpbd", bending="lines",
                         dt=hs, substeps=1, x0=s.x0)
         bounded, worst = _bulk_strain_run(sim, s.mesh, mask, sim_time)
         out.append({"n": n, "hs": hs, "bounded": bounded, "max_bulk_strain": worst,
@@ -158,7 +162,7 @@ def xpbd_large_step_check(n: int, hs_values=(5e-5, 1e-4, 2e-4, 5e-4, 1e-3, 2e-3,
 
 
 # ---------------------------------------------------------------- A2 convergence
-def drape_run(n: int, integrator: str = "semi_implicit", bending: str = "dihedral", self_collision: bool = False,
+def drape_run(n: int, integrator: str = "semi_implicit", bending: str = "lines", self_collision: bool = False,
               max_time: float = 12.0, substeps: int | None = None) -> dict:
     mat = placeholder_material()
     num = replace(NumericalParams(), self_collision=self_collision)
@@ -183,12 +187,16 @@ def drape_run(n: int, integrator: str = "semi_implicit", bending: str = "dihedra
 
 
 def convergence_verdict(values: dict[int, float], rel_tol: float = 0.02) -> dict:
-    """values = {30: m30, 60: m60, 90: m90}. Pass: shrinking differences and |m60 - m90|/|m90| < tol."""
-    m30, m60, m90 = values[30], values[60], values[90]
-    d1, d2 = abs(m30 - m60), abs(m60 - m90)
-    return {"d_30_60": d1, "d_60_90": d2, "rel_60_90": d2 / abs(m90),
-            "observed_order": observed_order(m30, m60, m90),
-            "shrinking": d2 < d1, "within_tol": d2 / abs(m90) < rel_tol, "pass": (d2 < d1) and (d2 / abs(m90) < rel_tol)}
+    """values = {n: metric}, at least three resolutions. The check uses the finest three
+    (a < b < c): pass if the differences shrink (|m_b - m_c| < |m_a - m_b|) and the last
+    change |m_b - m_c| / |m_c| < tol. Since 2026-12-13 the A2 reference adds n=120 (owner
+    decision), so the check is 60 -> 90 -> 120; with 30/60/90 only, it is the original check."""
+    na, nb, nc = sorted(values)[-3:]
+    ma, mb, mc = values[na], values[nb], values[nc]
+    d1, d2 = abs(ma - mb), abs(mb - mc)
+    return {"meshes": [na, nb, nc], f"d_{na}_{nb}": d1, f"d_{nb}_{nc}": d2, f"rel_{nb}_{nc}": d2 / abs(mc),
+            "observed_order": observed_order(ma, mb, mc, (na, nb, nc)),
+            "shrinking": d2 < d1, "within_tol": d2 / abs(mc) < rel_tol, "pass": (d2 < d1) and (d2 / abs(mc) < rel_tol)}
 
 
 def xpbd_vs_reference(dc_xpbd: float, dc_reference: float, tol: float = XPBD_VS_REFERENCE_TOL) -> dict:
@@ -196,14 +204,14 @@ def xpbd_vs_reference(dc_xpbd: float, dc_reference: float, tol: float = XPBD_VS_
     return {"xpbd": dc_xpbd, "reference": dc_reference, "rel_diff": rel, "tol": tol, "pass": rel <= tol}
 
 
-def observed_order(m30: float, m60: float, m90: float) -> float:
+def observed_order(m30: float, m60: float, m90: float, ns: tuple[int, int, int] = (30, 60, 90)) -> float:
     """p in e(h) = C h^p from three meshes with h proportional to 1/(n-1).
 
-    Solves (m30 - m60)/(m60 - m90) = (h30^p - h60^p)/(h60^p - h90^p) by bisection on
-    p in (0.05, 8). Returns nan when the differences change sign (non-monotone) or p is
-    outside that range.
+    Solves (m1 - m2)/(m2 - m3) = (h1^p - h2^p)/(h2^p - h3^p) by bisection on p in
+    (0.05, 8). Returns nan when the differences change sign (non-monotone) or p is outside
+    that range.
     """
-    h = np.array([1 / 29, 1 / 59, 1 / 89])
+    h = np.array([1 / (n - 1) for n in ns])
     d1, d2 = m30 - m60, m60 - m90
     if d2 == 0 or d1 / d2 <= 0:
         return float("nan")

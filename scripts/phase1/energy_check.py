@@ -10,11 +10,11 @@ from _common import OUT
 from pinnal.cloth.acceptance import energy_run
 
 RUNS = [
-    ("semi_implicit", "dihedral", False),
-    ("semi_implicit", "dihedral", True),
+    ("semi_implicit", "lines", False),
+    ("semi_implicit", "lines", True),
     ("semi_implicit", "springs", False),
-    ("xpbd", "dihedral", False),
-    ("xpbd", "dihedral", True),
+    ("xpbd", "lines", False),
+    ("xpbd", "lines", True),
 ]
 
 

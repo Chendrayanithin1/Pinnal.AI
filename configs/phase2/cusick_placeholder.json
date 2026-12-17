@@ -1,0 +1,12 @@
+{
+  "name": "cusick_placeholder",
+  "test": "cusick",
+  "description": "ISO 9073-9 Option A drape, Phase 1 placeholder fabric (linear tension), mean of 5 seeded runs at n=60",
+  "params": "params/phase1_placeholder.csv",
+  "n": 60,
+  "integrator": "semi_implicit",
+  "bending": "lines",
+  "seeds": [0, 1, 2, 3, 4],
+  "noise_mm": 0.05,
+  "include_noise_free": true
+}

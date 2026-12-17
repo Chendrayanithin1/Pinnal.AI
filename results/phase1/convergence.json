@@ -1,4 +1,48 @@
 {
+  "semi_implicit/lines": {
+    "drape_coefficient": {
+      "d_30_60": 0.03889747524805537,
+      "d_60_90": 0.007315702731420737,
+      "rel_60_90": 0.020881593465623828,
+      "observed_order": 1.915356294528376,
+      "shrinking": true,
+      "within_tol": false,
+      "pass": false,
+      "all_settled": true
+    },
+    "edge_drop": {
+      "d_30_60": 0.0021359527115670032,
+      "d_60_90": 0.0003687695599093113,
+      "rel_60_90": 0.0076332909677918614,
+      "observed_order": 2.054793689218534,
+      "shrinking": true,
+      "within_tol": true,
+      "pass": true
+    },
+    "role": "reference (must pass)"
+  },
+  "xpbd/lines": {
+    "drape_coefficient": {
+      "d_30_60": 0.01172294048036926,
+      "d_60_90": 0.017448204693848002,
+      "rel_60_90": 0.05142154471906231,
+      "observed_order": NaN,
+      "shrinking": false,
+      "within_tol": false,
+      "pass": false,
+      "all_settled": true
+    },
+    "edge_drop": {
+      "d_30_60": 0.001315727531719199,
+      "d_60_90": 0.0005736802654721929,
+      "rel_60_90": 0.011866706746931433,
+      "observed_order": 0.4990899411013713,
+      "shrinking": true,
+      "within_tol": true,
+      "pass": true
+    },
+    "role": "report"
+  },
   "semi_implicit/dihedral": {
     "drape_coefficient": {
       "d_30_60": 0.0541658353299726,
@@ -19,57 +63,13 @@
       "within_tol": false,
       "pass": false
     },
-    "role": "reference (must pass)"
-  },
-  "xpbd/dihedral": {
-    "drape_coefficient": {
-      "d_30_60": 0.04783875879648242,
-      "d_60_90": 0.029003006957875666,
-      "rel_60_90": 0.08945188372463246,
-      "observed_order": NaN,
-      "shrinking": true,
-      "within_tol": false,
-      "pass": false,
-      "all_settled": true
-    },
-    "edge_drop": {
-      "d_30_60": 0.001764642177506777,
-      "d_60_90": 0.0008411922359843199,
-      "rel_60_90": 0.017272167087735078,
-      "observed_order": 0.3432779609159886,
-      "shrinking": true,
-      "within_tol": true,
-      "pass": true
-    },
-    "role": "report"
-  },
-  "xpbd/springs": {
-    "drape_coefficient": {
-      "d_30_60": 0.1584426628544553,
-      "d_60_90": 0.051328752089123866,
-      "rel_60_90": 0.48042281301896533,
-      "observed_order": 1.0098584462717795,
-      "shrinking": true,
-      "within_tol": false,
-      "pass": false,
-      "all_settled": true
-    },
-    "edge_drop": {
-      "d_30_60": 0.0034925310682743516,
-      "d_60_90": 0.001225589234828725,
-      "rel_60_90": 0.022904037558226478,
-      "observed_order": 0.8736184309034041,
-      "shrinking": true,
-      "within_tol": false,
-      "pass": false
-    },
     "role": "report"
   },
   "xpbd_vs_reference_n90": {
-    "xpbd": 0.32423025374354497,
-    "reference": 0.3328675300138185,
-    "rel_diff": 0.025948088928694813,
+    "xpbd": 0.33931700786460106,
+    "reference": 0.3503421682576169,
+    "rel_diff": 0.031469692751654996,
     "tol": 0.03,
-    "pass": true
+    "pass": false
   }
 }
