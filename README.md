@@ -4,7 +4,63 @@ Pinnal is a physics-based tool that predicts how a knitted fabric drapes, stretc
 
 Every number on screen comes from a solver run or a parameter table that labels its source (measured, literature, derived or assumed). **The language model never produces physics numbers.** It only turns words into a spec.
 
+![Pinnal workbench: simulated Cusick drape of a cotton jersey, with every fabric's drape coefficient compared](docs/images/app_drape.png)
+
 V0 is a capstone demo that runs fully offline on a laptop. Calibration against real swatches from Tiruppur knit mills comes later. See [docs/V0_BRIEF.md](docs/V0_BRIEF.md) for the brief and [NOTES.md](NOTES.md) for every decision, parameter source and result.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["Plain-language request<br/><i>sweat-resistant sportswear</i>"] --> B["Local LLM<br/>Qwen2.5-3B"]
+    B --> C{"Strict spec<br/>validator"}
+    C -- invalid --> B
+    C -- valid spec --> D["Deterministic matcher<br/>scores 9 fabrics, gives reasons"]
+    D --> E["Precomputed physics<br/>drape · stretch · wicking"]
+    P["Parameter tables<br/>+ verified citations"] --> S["Warp cloth solver<br/>+ virtual lab tests"]
+    S -- run offline --> E
+    E --> F["Workbench<br/>3D view, curves, sources"]
+```
+
+The language model only fills in the spec. The fabric choice, every simulated number and every parameter's source are visible and reproducible.
+
+## The simulations
+
+Each fabric is put through software versions of the standard lab tests. The solver is a triangle-mesh cloth model in NVIDIA Warp, with knit-specific stretch (wale ≠ course), bending and Poisson contraction.
+
+### Drape (Cusick test, ISO 9073-9)
+
+A 300 mm circle of fabric is laid over a 180 mm disc and allowed to settle. The **drape coefficient** is how much of the ring around the disc the fabric's shadow still covers: low means soft and flowing, high means stiff. Each fabric runs 5 times with different seeds.
+
+![Three simulated drapes, from a soft poly-elastane jersey (0.292) to a stiff fleece (0.500), in 3D and as shadows from above](docs/images/drape_3d.png)
+
+Run to run, the fold count and coefficient vary a little, as they do on a real Cusick tester:
+
+![Fleece drape: shadow outlines for 5 seeded runs, and the drape coefficient per run (0.500 ± 0.018)](docs/images/cusick_fleece.png)
+
+### Stretch (strip test, EN 14704-1)
+
+A 50 × 100 mm strip is clamped and pulled to 60%. Left: the force curve the solver produces (orange) lies on the knit's input tension curve (dashed), which checks the membrane model. Right: the strip narrows as it stretches (Poisson contraction), which is what makes knits neck in.
+
+![Wale-direction stretch test: force per width vs extension, and strip width vs extension](docs/images/stretch.png)
+
+### Bending (cantilever test, ASTM D1388)
+
+A strip slides off a ledge until its tip drops to the 41.5° line. The simulated centre line (blue) is checked against the exact heavy-elastica solution (dashed). The recovered bending stiffness is within 0.1% of the input.
+
+![Cantilever bending test: simulated strip shape against the exact elastica](docs/images/cantilever.png)
+
+### Wicking (drop spread, AATCC 198-style)
+
+A drop of sweat lands on the fabric and spreads over 60 s. Knits wick faster along the wales than across the courses, so the wet patch grows as an ellipse. The model is checked against analytic diffusion solutions.
+
+<img src="docs/images/wicking.gif" width="360" alt="Animated: a drop spreading into an elliptical wet patch on cotton jersey over 60 seconds">
+
+To regenerate these figures from the results on disk (no simulation runs), use:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\make_readme_figures.py
+```
 
 ## What's in it
 
