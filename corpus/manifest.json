@@ -1,0 +1,83 @@
+{
+  "_about": "Local document corpus for parameter citations. Every PDF in corpus/pdf must be listed here with its sha256. The ingest refuses unlisted or altered files. Licences marked 'unverified' were open to download but the licence text has not been checked; check before redistributing. Added only with the owner's approval.",
+  "documents": [
+    {
+      "id": "idris2024_jfbi",
+      "file": "pdf/jfbi_2024_17_1_13.pdf",
+      "sha256": "7adfbc64fe1cf65bae0e7f4434319c2ffeb401cd84814a6fbfd500d53a645ea1",
+      "title": "The Effect of Fibre Compositions and Fabric Constructions on Elastic Properties of Compression Fabrics",
+      "authors": "Idris M.K.M., Nasir S.H., Quintero Rodriguez C., Abdul Rashid A.H., Rajput A.W.",
+      "year": 2024,
+      "venue": "Journal of Fiber Bioengineering and Informatics 17(1):13-24",
+      "doi": "10.3993/jfbim03141",
+      "url": "https://www.mdpi.com/2617-8699/17/1/13/pdf",
+      "licence": "open access (unverified)",
+      "added": "2026-12-16"
+    },
+    {
+      "id": "achour2017_tekstil",
+      "file": "pdf/tekstil_2017.pdf",
+      "sha256": "a291690312f6e1c3705a8a6c7a832b1574840fc751d0f0b51751c7dd9f4c35c6",
+      "title": "Wicking & Sorption Ability on Knitted Fabrics: Experimental and Theoretical Studies",
+      "authors": "Achour N.S., Hamdaoui M., Ben Nasrallah S.",
+      "year": 2017,
+      "venue": "Tekstil ve Konfeksiyon 27(1):46-52",
+      "doi": null,
+      "url": "https://dergipark.org.tr/en/download/article-file/293783",
+      "licence": "open access (unverified)",
+      "added": "2026-12-16"
+    },
+    {
+      "id": "suresh2022_ijftr",
+      "file": "pdf/ijftr_2022_47_212.pdf",
+      "sha256": "06aad87c3e1c80efeee27ec8de5d40a0c4ddef6c4d56b667d290e4947d13790a",
+      "title": "A novel conductive sensor-based test method to measure longitudinal wicking of fabrics",
+      "authors": "Suresh S.S., Raja D., Thiyaneswaran B., Gobinath R., Kubera Sampath Kumar S., Panneerselvam R.G., Senthilkumar M.",
+      "year": 2022,
+      "venue": "Indian Journal of Fibre & Textile Research 47:212-219",
+      "doi": null,
+      "url": "https://pdfs.semanticscholar.org/1172/cb6e4797e9cf6998a29b963f25b84f9c1180.pdf",
+      "licence": "open access (unverified)",
+      "added": "2026-12-16"
+    },
+    {
+      "id": "encan2023_deufmd",
+      "file": "pdf/deu_fmd_2023.pdf",
+      "sha256": "d1179ed37c6a49eadb4392aa241fa662b8a41f3c1e826958d22855695ddf6907",
+      "title": "Effect of Tuck Loops on Fabric Properties of Cardigan Derivative Structures",
+      "authors": "Cureklibatir Encan B., Marmarali A.",
+      "year": 2023,
+      "venue": "DEU FMD 25(73):149-158",
+      "doi": "10.21205/deufmd.2023257312",
+      "url": "https://dergipark.org.tr/en/download/article-file/2319797",
+      "licence": "open access (unverified)",
+      "added": "2026-12-16"
+    },
+    {
+      "id": "vidhya2026_ijftr",
+      "file": "pdf/ijftr_2026_51_342.pdf",
+      "sha256": "a1764d9d602d00163e5b5b70dffacec469f7057fddcfe044d4583d33d8ded640",
+      "title": "Wicking dynamics of single jersey knits produced with cotton-polyester core-spun yarns: part I",
+      "authors": "Vidhya M., Parveen Banu K.",
+      "year": 2026,
+      "venue": "Indian Journal of Fibre & Textile Research 51:342-348",
+      "doi": "10.56042/ijftr.v51i3.23348",
+      "url": "https://or.niscpr.res.in/index.php/IJFTR/article/download/23348/6562",
+      "licence": "open access (unverified)",
+      "added": "2026-12-17"
+    },
+    {
+      "id": "sitotaw2020_ejta",
+      "file": "pdf/ejta_2020_1_2_sitotaw.pdf",
+      "sha256": "0ce913a6795dfac38b1f422a9082bd67e042f621c8dda22e5c4588b5c3da881f",
+      "title": "Air Permeability and Stiffness of Knitted Fabrics Made from 100% Cotton and Cotton/Elastane Yarns",
+      "authors": "Sitotaw D.B.",
+      "year": 2020,
+      "venue": "Ethiopian Journal of Textile and Apparel 1(2)",
+      "doi": null,
+      "url": "https://journals.bdu.edu.et/index.php/ejta/article/download/392/543",
+      "licence": "open access (unverified)",
+      "added": "2026-12-17"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+curve_id,direction,strain,tension_N_per_m,source,status
+placeholder_jersey,course,0.10,8,"Phase 2 placeholder J-curve (soft loop-straightening region, then yarn-extension stiffening); replace with measured EN 14704-1 data in Phase 3/4",assumed
+placeholder_jersey,course,0.25,25,Phase 2 placeholder J-curve; replace in Phase 3/4,assumed
+placeholder_jersey,course,0.40,60,Phase 2 placeholder J-curve; replace in Phase 3/4,assumed
+placeholder_jersey,course,0.60,160,Phase 2 placeholder J-curve; replace in Phase 3/4,assumed
+placeholder_jersey,wale,0.10,20,Phase 2 placeholder J-curve (jersey is stiffer along the wale); replace in Phase 3/4,assumed
+placeholder_jersey,wale,0.20,50,Phase 2 placeholder J-curve; replace in Phase 3/4,assumed
+placeholder_jersey,wale,0.35,120,Phase 2 placeholder J-curve; replace in Phase 3/4,assumed
+placeholder_jersey,wale,0.60,400,Phase 2 placeholder J-curve; replace in Phase 3/4,assumed
+cotton_jersey_180,course,0.10,8,capstone V0: same shape as placeholder_jersey; replace with EN 14704-1 data,assumed
+cotton_jersey_180,course,0.25,25,capstone V0 placeholder,assumed
+cotton_jersey_180,course,0.40,60,capstone V0 placeholder,assumed
+cotton_jersey_180,course,0.60,160,capstone V0 placeholder,assumed
+cotton_jersey_180,wale,0.10,20,capstone V0 placeholder,assumed
+cotton_jersey_180,wale,0.20,50,capstone V0 placeholder,assumed
+cotton_jersey_180,wale,0.35,120,capstone V0 placeholder,assumed
+cotton_jersey_180,wale,0.60,400,capstone V0 placeholder,assumed
+cotton_elastane_200,course,0.10,15.40,"Idris 2024 (JFBI) Table 5, S1 course; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_200,course,0.15,22.33,"Idris 2024 (JFBI) Table 5, S1 course; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_200,course,0.20,22.87,"Idris 2024 (JFBI) Table 5, S1 course; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_200,course,0.30,27.87,capstone V0 placeholder: original J-curve increments added on top of the cited 20% point (owner decision 2026-12-16),assumed
+cotton_elastane_200,course,0.50,43.87,capstone V0 placeholder: original J-curve increments added on top of the cited 20% point (owner decision 2026-12-16),assumed
+cotton_elastane_200,course,0.60,58.87,capstone V0 placeholder: original J-curve increments added on top of the cited 20% point (owner decision 2026-12-16),assumed
+cotton_elastane_200,wale,0.10,17.33,"Idris 2024 (JFBI) Table 5, S1 wale; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_200,wale,0.15,24.40,"Idris 2024 (JFBI) Table 5, S1 wale; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_200,wale,0.20,30.20,"Idris 2024 (JFBI) Table 5, S1 wale; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_200,wale,0.30,42.70,capstone V0 placeholder: original J-curve increments added on top of the cited 20% point (owner decision 2026-12-16),assumed
+cotton_elastane_200,wale,0.50,87.70,capstone V0 placeholder: original J-curve increments added on top of the cited 20% point (owner decision 2026-12-16),assumed
+cotton_elastane_200,wale,0.60,127.70,capstone V0 placeholder: original J-curve increments added on top of the cited 20% point (owner decision 2026-12-16),assumed
+polyester_interlock_170,course,0.10,15,capstone V0: interlock is firmer and less extensible than jersey; replace with EN 14704-1 data,assumed
+polyester_interlock_170,course,0.25,45,capstone V0 placeholder,assumed
+polyester_interlock_170,course,0.40,110,capstone V0 placeholder,assumed
+polyester_interlock_170,course,0.60,300,capstone V0 placeholder,assumed
+polyester_interlock_170,wale,0.10,30,capstone V0 placeholder,assumed
+polyester_interlock_170,wale,0.20,70,capstone V0 placeholder,assumed
+polyester_interlock_170,wale,0.35,170,capstone V0 placeholder,assumed
+polyester_interlock_170,wale,0.60,520,capstone V0 placeholder,assumed
+cotton_elastane_rib_220,wale,0.10,34.07,"Idris 2024 (JFBI) Table 5, R1 wale; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_rib_220,wale,0.15,52.07,"Idris 2024 (JFBI) Table 5, R1 wale; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_rib_220,wale,0.20,70.67,"Idris 2024 (JFBI) Table 5, R1 wale; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_rib_220,wale,0.35,130,"capstone V0 placeholder: higher strains assumed, J-curve stiffening beyond the cited 20% point",assumed
+cotton_elastane_rib_220,wale,0.60,400,"capstone V0 placeholder: higher strains assumed, J-curve stiffening beyond the cited 20% point",assumed
+cotton_elastane_rib_220,course,0.10,6.800,"Idris 2024 (JFBI) Table 5, R1 course; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_rib_220,course,0.15,9.933,"Idris 2024 (JFBI) Table 5, R1 course; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_rib_220,course,0.20,12.60,"Idris 2024 (JFBI) Table 5, R1 course; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_rib_220,course,0.40,30,"capstone V0 placeholder: higher strains assumed, J-curve stiffening beyond the cited 20% point",assumed
+cotton_elastane_rib_220,course,0.60,80,"capstone V0 placeholder: higher strains assumed, J-curve stiffening beyond the cited 20% point",assumed
+cotton_elastane_french_terry_340,wale,0.10,24.73,"Idris 2024 (JFBI) Table 5, T1 wale; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_french_terry_340,wale,0.15,32.00,"Idris 2024 (JFBI) Table 5, T1 wale; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_french_terry_340,wale,0.20,38.13,"Idris 2024 (JFBI) Table 5, T1 wale; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_french_terry_340,wale,0.35,80,"capstone V0 placeholder: higher strains assumed, J-curve stiffening beyond the cited 20% point",assumed
+cotton_elastane_french_terry_340,wale,0.60,250,"capstone V0 placeholder: higher strains assumed, J-curve stiffening beyond the cited 20% point",assumed
+cotton_elastane_french_terry_340,course,0.10,22.40,"Idris 2024 (JFBI) Table 5, T1 course; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_french_terry_340,course,0.15,32.93,"Idris 2024 (JFBI) Table 5, T1 course; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_french_terry_340,course,0.20,42.73,"Idris 2024 (JFBI) Table 5, T1 course; derived: loop-test load x 6.667 = per-ply N/m (see params/citations.csv)",derived
+cotton_elastane_french_terry_340,course,0.35,75,"capstone V0 placeholder: higher strains assumed, J-curve stiffening beyond the cited 20% point",assumed
+cotton_elastane_french_terry_340,course,0.60,220,"capstone V0 placeholder: higher strains assumed, J-curve stiffening beyond the cited 20% point",assumed
+cotton_pique_200,course,0.10,12,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_pique_200,course,0.25,35,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_pique_200,course,0.40,80,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_pique_200,course,0.60,200,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_pique_200,wale,0.10,25,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_pique_200,wale,0.20,60,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_pique_200,wale,0.35,140,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_pique_200,wale,0.60,420,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_poly_fleece_300,course,0.10,15,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_poly_fleece_300,course,0.25,40,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_poly_fleece_300,course,0.40,90,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_poly_fleece_300,course,0.60,220,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_poly_fleece_300,wale,0.10,30,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_poly_fleece_300,wale,0.20,70,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_poly_fleece_300,wale,0.35,150,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_poly_fleece_300,wale,0.60,450,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_modal_jersey_160,course,0.10,7,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_modal_jersey_160,course,0.25,22,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_modal_jersey_160,course,0.40,55,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_modal_jersey_160,course,0.60,150,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_modal_jersey_160,wale,0.10,18,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_modal_jersey_160,wale,0.20,45,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_modal_jersey_160,wale,0.35,110,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+cotton_modal_jersey_160,wale,0.60,360,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+polyester_elastane_jersey_180,course,0.10,6,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+polyester_elastane_jersey_180,course,0.30,18,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+polyester_elastane_jersey_180,course,0.50,38,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+polyester_elastane_jersey_180,course,0.60,55,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+polyester_elastane_jersey_180,wale,0.10,12,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+polyester_elastane_jersey_180,wale,0.30,40,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+polyester_elastane_jersey_180,wale,0.50,90,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed
+polyester_elastane_jersey_180,wale,0.60,140,capstone V0 placeholder: J-curve shaped like the V0 jersey/elastane curves; replace with EN 14704-1 data,assumed

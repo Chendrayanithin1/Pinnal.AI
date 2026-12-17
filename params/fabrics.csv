@@ -1,0 +1,73 @@
+fabric_id,name,value,unit,source,status
+cotton_jersey_180,areal_density,0.180,kg/m^2,"spec: 180 GSM (GSM/1000)",derived
+cotton_jersey_180,shear,20,N/m,"order of magnitude from KES shear rigidity of cotton knits (~0.4 gf/cm/deg); capstone V0 placeholder",assumed
+cotton_jersey_180,bending_wale,4.0e-6,N*m,"within KES range for light knits (low < 10e-6 N*m; Ancutiene et al., Materials Science); capstone V0 placeholder",assumed
+cotton_jersey_180,bending_course,2.0e-6,N*m,"jersey bends more easily across the courses; same literature range; capstone V0 placeholder",assumed
+cotton_jersey_180,wick_D0_wale,2.5e-5,m^2/s,"capstone V0 placeholder: hydrophilic cotton absorbs into fibres, so the drop spreads slowly",assumed
+cotton_jersey_180,wick_D0_course,1.5e-5,m^2/s,"capstone V0 placeholder: knits wick faster along the wale",assumed
+cotton_jersey_180,water_capacity,0.40,kg/m^2,"capstone V0 placeholder: cotton holds more water per area (fibre swelling + pores)",assumed
+cotton_elastane_200,areal_density,0.200,kg/m^2,"spec: 200 GSM (GSM/1000)",derived
+cotton_elastane_200,shear,15,N/m,"elastane-plated jersey shears easily; capstone V0 placeholder",assumed
+cotton_elastane_200,bending_wale,4.5e-6,N*m,"slightly stiffer than plain jersey (heavier, denser); literature range for light knits; capstone V0 placeholder",assumed
+cotton_elastane_200,bending_course,2.5e-6,N*m,"capstone V0 placeholder",assumed
+cotton_elastane_200,wick_D0_wale,2.0e-5,m^2/s,"capstone V0 placeholder: mostly cotton, elastane slightly reduces wicking",assumed
+cotton_elastane_200,wick_D0_course,1.2e-5,m^2/s,"capstone V0 placeholder",assumed
+cotton_elastane_200,water_capacity,0.38,kg/m^2,"capstone V0 placeholder",assumed
+polyester_interlock_170,areal_density,0.170,kg/m^2,"spec: 170 GSM (GSM/1000)",derived
+polyester_interlock_170,shear,30,N/m,"interlock (double knit) is more stable than single jersey; capstone V0 placeholder",assumed
+polyester_interlock_170,bending_wale,6.0e-6,N*m,"double-knit structure is stiffer in bending; still within the 'low' KES range; capstone V0 placeholder",assumed
+polyester_interlock_170,bending_course,5.0e-6,N*m,"interlock is more balanced than jersey; capstone V0 placeholder",assumed
+polyester_interlock_170,wick_D0_wale,8.0e-5,m^2/s,"capstone V0 placeholder: hydrophobic fibre, water travels in inter-fibre capillaries and spreads fast (basis of 'moisture-wicking' sportswear)",assumed
+polyester_interlock_170,wick_D0_course,6.0e-5,m^2/s,"capstone V0 placeholder: interlock is closer to isotropic than jersey",assumed
+polyester_interlock_170,water_capacity,0.20,kg/m^2,"capstone V0 placeholder: fibres absorb little; water sits in pores only, so it spreads thin and dries fast",assumed
+cotton_jersey_180,poisson_wale,0.6,-,"free-edge narrowing under an EN 14704-1 wale pull (width strain / length strain); single jersey narrows most when pulled along the wale (open loop geometry); owner choice 2026-12-16, capstone V0 placeholder pending measured strip widths",assumed
+cotton_elastane_200,poisson_wale,0.5,-,"free-edge narrowing under an EN 14704-1 wale pull (width strain / length strain); elastane holds the loops more closed, slightly less narrowing than plain jersey; owner choice 2026-12-16, capstone V0 placeholder pending measured strip widths",assumed
+polyester_interlock_170,poisson_wale,0.4,-,"free-edge narrowing under an EN 14704-1 wale pull (width strain / length strain); interlock's double-knit structure is more dimensionally stable; owner choice 2026-12-16, capstone V0 placeholder pending measured strip widths",assumed
+cotton_elastane_rib_220,areal_density,0.220,kg/m^2,"spec: 220 GSM (GSM/1000)",derived
+cotton_elastane_rib_220,shear,15,N/m,"capstone V0 placeholder, by analogy with the V0 fabrics: rib is balanced front/back, so bending is closer in both directions than jersey; Tekstil 2017 reports rib's diffusion parameter above jersey's (cotton), with a lower final height",assumed
+cotton_elastane_rib_220,bending_wale,4.0e-06,N*m,"capstone V0 placeholder, by analogy with the V0 fabrics",assumed
+cotton_elastane_rib_220,bending_course,3.0e-06,N*m,"capstone V0 placeholder",assumed
+cotton_elastane_rib_220,wick_D0_wale,2.5e-05,m^2/s,"capstone V0 placeholder",assumed
+cotton_elastane_rib_220,wick_D0_course,2.0e-05,m^2/s,"capstone V0 placeholder: knits wick faster along the wale",assumed
+cotton_elastane_rib_220,water_capacity,0.48,kg/m^2,"capstone V0 placeholder: scaled with GSM and fibre absorbency",assumed
+cotton_pique_200,areal_density,0.200,kg/m^2,"spec: 200 GSM (GSM/1000)",derived
+cotton_pique_200,shear,25,N/m,"capstone V0 placeholder, by analogy with the V0 fabrics: tuck stitches stabilise the structure (stiffer than jersey in shear and bending) and open the face",assumed
+cotton_pique_200,bending_wale,6.0e-06,N*m,"capstone V0 placeholder, by analogy with the V0 fabrics",assumed
+cotton_pique_200,bending_course,4.0e-06,N*m,"capstone V0 placeholder",assumed
+cotton_pique_200,wick_D0_wale,3.0e-05,m^2/s,"capstone V0 placeholder",assumed
+cotton_pique_200,wick_D0_course,2.0e-05,m^2/s,"capstone V0 placeholder: knits wick faster along the wale",assumed
+cotton_pique_200,water_capacity,0.44,kg/m^2,"capstone V0 placeholder: scaled with GSM and fibre absorbency",assumed
+cotton_poly_fleece_300,areal_density,0.300,kg/m^2,"spec: 300 GSM (GSM/1000)",derived
+cotton_poly_fleece_300,shear,35,N/m,"capstone V0 placeholder, by analogy with the V0 fabrics: heavy three-thread loopback is thick, so bending is well above the light-knit range; polyester share speeds wicking",assumed
+cotton_poly_fleece_300,bending_wale,1.2e-05,N*m,"capstone V0 placeholder, by analogy with the V0 fabrics",assumed
+cotton_poly_fleece_300,bending_course,1.0e-05,N*m,"capstone V0 placeholder",assumed
+cotton_poly_fleece_300,wick_D0_wale,4.0e-05,m^2/s,"capstone V0 placeholder",assumed
+cotton_poly_fleece_300,wick_D0_course,3.0e-05,m^2/s,"capstone V0 placeholder: knits wick faster along the wale",assumed
+cotton_poly_fleece_300,water_capacity,0.55,kg/m^2,"capstone V0 placeholder: scaled with GSM and fibre absorbency",assumed
+cotton_elastane_french_terry_340,areal_density,0.340,kg/m^2,"spec: 340 GSM (GSM/1000)",derived
+cotton_elastane_french_terry_340,shear,30,N/m,"capstone V0 placeholder, by analogy with the V0 fabrics: heavy loopback (Idris 2024 T1 is 1.23 mm thick); loops on the back hold a lot of water",assumed
+cotton_elastane_french_terry_340,bending_wale,1.0e-05,N*m,"capstone V0 placeholder, by analogy with the V0 fabrics",assumed
+cotton_elastane_french_terry_340,bending_course,8.0e-06,N*m,"capstone V0 placeholder",assumed
+cotton_elastane_french_terry_340,wick_D0_wale,2.2e-05,m^2/s,"capstone V0 placeholder",assumed
+cotton_elastane_french_terry_340,wick_D0_course,1.5e-05,m^2/s,"capstone V0 placeholder: knits wick faster along the wale",assumed
+cotton_elastane_french_terry_340,water_capacity,0.70,kg/m^2,"capstone V0 placeholder: scaled with GSM and fibre absorbency",assumed
+cotton_modal_jersey_160,areal_density,0.160,kg/m^2,"spec: 160 GSM (GSM/1000)",derived
+cotton_modal_jersey_160,shear,15,N/m,"capstone V0 placeholder, by analogy with the V0 fabrics: modal is fine and fluid, so it drapes more than cotton jersey; regenerated cellulose wicks fast (cf. viscose single jersey in Suresh 2022)",assumed
+cotton_modal_jersey_160,bending_wale,2.5e-06,N*m,"capstone V0 placeholder, by analogy with the V0 fabrics",assumed
+cotton_modal_jersey_160,bending_course,1.5e-06,N*m,"capstone V0 placeholder",assumed
+cotton_modal_jersey_160,wick_D0_wale,3.5e-05,m^2/s,"capstone V0 placeholder",assumed
+cotton_modal_jersey_160,wick_D0_course,2.5e-05,m^2/s,"capstone V0 placeholder: knits wick faster along the wale",assumed
+cotton_modal_jersey_160,water_capacity,0.38,kg/m^2,"capstone V0 placeholder: scaled with GSM and fibre absorbency",assumed
+polyester_elastane_jersey_180,areal_density,0.180,kg/m^2,"spec: 180 GSM (GSM/1000)",derived
+polyester_elastane_jersey_180,shear,12,N/m,"capstone V0 placeholder, by analogy with the V0 fabrics: high elastane shears very easily; hydrophobic filament spreads water thin and fast, like the polyester interlock",assumed
+polyester_elastane_jersey_180,bending_wale,3.0e-06,N*m,"capstone V0 placeholder, by analogy with the V0 fabrics",assumed
+polyester_elastane_jersey_180,bending_course,2.0e-06,N*m,"capstone V0 placeholder",assumed
+polyester_elastane_jersey_180,wick_D0_wale,7.0e-05,m^2/s,"capstone V0 placeholder",assumed
+polyester_elastane_jersey_180,wick_D0_course,5.0e-05,m^2/s,"capstone V0 placeholder: knits wick faster along the wale",assumed
+polyester_elastane_jersey_180,water_capacity,0.20,kg/m^2,"capstone V0 placeholder: scaled with GSM and fibre absorbency",assumed
+cotton_elastane_rib_220,poisson_wale,0.7,-,"free-edge narrowing under an EN 14704-1 wale pull (width strain / length strain); rib's wales close up when pulled lengthwise, so it narrows most; owner choice 2026-12-16, capstone V0 placeholder pending measured strip widths",assumed
+cotton_pique_200,poisson_wale,0.45,-,"free-edge narrowing under an EN 14704-1 wale pull (width strain / length strain); tuck stitches stabilise the loops, less narrowing than plain jersey; owner choice 2026-12-16, capstone V0 placeholder pending measured strip widths",assumed
+cotton_poly_fleece_300,poisson_wale,0.4,-,"free-edge narrowing under an EN 14704-1 wale pull (width strain / length strain); heavy loopback with a brushed back is dimensionally stable, like interlock; owner choice 2026-12-16, capstone V0 placeholder pending measured strip widths",assumed
+cotton_elastane_french_terry_340,poisson_wale,0.45,-,"free-edge narrowing under an EN 14704-1 wale pull (width strain / length strain); loopback terry is more stable than jersey; elastane holds the loops; owner choice 2026-12-16, capstone V0 placeholder pending measured strip widths",assumed
+cotton_modal_jersey_160,poisson_wale,0.6,-,"free-edge narrowing under an EN 14704-1 wale pull (width strain / length strain); plain single jersey geometry, as cotton jersey; owner choice 2026-12-16, capstone V0 placeholder pending measured strip widths",assumed
+polyester_elastane_jersey_180,poisson_wale,0.5,-,"free-edge narrowing under an EN 14704-1 wale pull (width strain / length strain); single jersey held closed by elastane, as cotton-elastane; owner choice 2026-12-16, capstone V0 placeholder pending measured strip widths",assumed

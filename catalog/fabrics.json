@@ -1,0 +1,194 @@
+{
+  "_about": "Context layer for the capstone V0 demo: the fabrics Pinnal can match a request to. Attribute scores are 0-1, judged from textile knowledge (status assumed) and used only by the deterministic matcher. Physics values live in params/fabrics.csv and params/tension_curves.csv.",
+  "fabrics": [
+    {
+      "id": "cotton_jersey_180",
+      "display_name": "Cotton single jersey",
+      "fibre": {"cotton": 100},
+      "structure": "single_jersey",
+      "gsm": 180,
+      "yarn_count_ne": 30,
+      "attributes": {
+        "moisture_wicking": 0.35,
+        "quick_dry": 0.25,
+        "absorbency": 0.9,
+        "stretch": 0.45,
+        "softness": 0.8,
+        "breathability": 0.85,
+        "warmth": 0.4,
+        "durability": 0.5
+      },
+      "end_uses": ["t-shirt", "everyday", "casual", "loungewear", "innerwear"],
+      "notes": "Hydrophilic: absorbs sweat and holds it, so it feels damp during exercise and dries slowly.",
+      "status": "assumed"
+    },
+    {
+      "id": "cotton_elastane_200",
+      "display_name": "Cotton-elastane jersey (95/5)",
+      "fibre": {"cotton": 95, "elastane": 5},
+      "structure": "single_jersey",
+      "gsm": 200,
+      "yarn_count_ne": 30,
+      "attributes": {
+        "moisture_wicking": 0.35,
+        "quick_dry": 0.25,
+        "absorbency": 0.8,
+        "stretch": 0.95,
+        "softness": 0.85,
+        "breathability": 0.7,
+        "warmth": 0.5,
+        "durability": 0.6
+      },
+      "end_uses": ["fitted tee", "leggings", "athleisure", "everyday", "stretch"],
+      "notes": "Elastane gives high stretch and recovery; comfortable close-fitting garments.",
+      "status": "assumed"
+    },
+    {
+      "id": "polyester_interlock_170",
+      "display_name": "Polyester interlock",
+      "fibre": {"polyester": 100},
+      "structure": "interlock",
+      "gsm": 170,
+      "yarn_count_ne": 40,
+      "attributes": {
+        "moisture_wicking": 0.9,
+        "quick_dry": 0.9,
+        "absorbency": 0.2,
+        "stretch": 0.55,
+        "softness": 0.6,
+        "breathability": 0.65,
+        "warmth": 0.45,
+        "durability": 0.85
+      },
+      "end_uses": ["sportswear", "activewear", "running", "gym", "jersey", "uniform"],
+      "notes": "Hydrophobic fibre: sweat moves through the capillaries between fibres and spreads thin, so it dries fast. The usual choice for moisture-wicking sportswear.",
+      "status": "assumed"
+    },
+    {
+      "id": "cotton_elastane_rib_220",
+      "display_name": "1x1 rib, cotton-elastane (95/5)",
+      "fibre": {"cotton": 95, "elastane": 5},
+      "structure": "rib_1x1",
+      "gsm": 220,
+      "yarn_count_ne": 30,
+      "attributes": {
+        "moisture_wicking": 0.35,
+        "quick_dry": 0.25,
+        "absorbency": 0.8,
+        "stretch": 0.9,
+        "softness": 0.8,
+        "breathability": 0.65,
+        "warmth": 0.55,
+        "durability": 0.65
+      },
+      "end_uses": ["cuffs", "collars", "fitted tee", "tank top", "innerwear", "stretch"],
+      "notes": "Rib knit opens out across the courses, so it stretches far widthwise and recovers; elastane adds snap-back. Used for cuffs, collars and close-fitting tops.",
+      "status": "assumed"
+    },
+    {
+      "id": "cotton_pique_200",
+      "display_name": "Cotton pique",
+      "fibre": {"cotton": 100},
+      "structure": "pique",
+      "gsm": 200,
+      "yarn_count_ne": 24,
+      "attributes": {
+        "moisture_wicking": 0.4,
+        "quick_dry": 0.35,
+        "absorbency": 0.8,
+        "stretch": 0.35,
+        "softness": 0.6,
+        "breathability": 0.9,
+        "warmth": 0.35,
+        "durability": 0.75
+      },
+      "end_uses": ["polo", "uniform", "workwear", "casual", "everyday"],
+      "notes": "Tuck stitches give a textured, open honeycomb face: breathable, more stable than jersey, the classic polo shirt fabric.",
+      "status": "assumed"
+    },
+    {
+      "id": "cotton_poly_fleece_300",
+      "display_name": "Brushed fleece (60/40 cotton-polyester)",
+      "fibre": {"cotton": 60, "polyester": 40},
+      "structure": "fleece",
+      "gsm": 300,
+      "yarn_count_ne": 20,
+      "attributes": {
+        "moisture_wicking": 0.45,
+        "quick_dry": 0.4,
+        "absorbency": 0.6,
+        "stretch": 0.35,
+        "softness": 0.9,
+        "breathability": 0.4,
+        "warmth": 0.95,
+        "durability": 0.7
+      },
+      "end_uses": ["sweatshirt", "hoodie", "winterwear", "loungewear", "joggers", "thermal"],
+      "notes": "Three-thread loopback with the back brushed into a nap that traps air: the warmest knit here, heavy and soft.",
+      "status": "assumed"
+    },
+    {
+      "id": "cotton_elastane_french_terry_340",
+      "display_name": "French terry, cotton-elastane (95/5)",
+      "fibre": {"cotton": 95, "elastane": 5},
+      "structure": "french_terry",
+      "gsm": 340,
+      "yarn_count_ne": 24,
+      "attributes": {
+        "moisture_wicking": 0.4,
+        "quick_dry": 0.3,
+        "absorbency": 0.85,
+        "stretch": 0.6,
+        "softness": 0.8,
+        "breathability": 0.55,
+        "warmth": 0.75,
+        "durability": 0.7
+      },
+      "end_uses": ["sweatshirt", "hoodie", "joggers", "loungewear", "athleisure"],
+      "notes": "Unbrushed loopback: loops on the back soak up moisture, smooth face. Lighter-feeling and more breathable than fleece.",
+      "status": "assumed"
+    },
+    {
+      "id": "cotton_modal_jersey_160",
+      "display_name": "Cotton-modal jersey (50/50)",
+      "fibre": {"cotton": 50, "modal": 50},
+      "structure": "single_jersey",
+      "gsm": 160,
+      "yarn_count_ne": 40,
+      "attributes": {
+        "moisture_wicking": 0.5,
+        "quick_dry": 0.45,
+        "absorbency": 0.85,
+        "stretch": 0.5,
+        "softness": 0.95,
+        "breathability": 0.85,
+        "warmth": 0.35,
+        "durability": 0.45
+      },
+      "end_uses": ["t-shirt", "premium tee", "loungewear", "innerwear", "sleepwear"],
+      "notes": "Modal (regenerated cellulose) makes a smooth, fluid, very soft jersey that drapes more than cotton alone.",
+      "status": "assumed"
+    },
+    {
+      "id": "polyester_elastane_jersey_180",
+      "display_name": "Polyester-elastane jersey (90/10)",
+      "fibre": {"polyester": 90, "elastane": 10},
+      "structure": "single_jersey",
+      "gsm": 180,
+      "yarn_count_ne": 70,
+      "attributes": {
+        "moisture_wicking": 0.9,
+        "quick_dry": 0.9,
+        "absorbency": 0.15,
+        "stretch": 0.95,
+        "softness": 0.7,
+        "breathability": 0.6,
+        "warmth": 0.35,
+        "durability": 0.8
+      },
+      "end_uses": ["leggings", "activewear", "sportswear", "gym", "compression", "cycling"],
+      "notes": "Hydrophobic filament with high elastane: wicks and dries fast and stretches a lot. Yarn count is the approximate Ne equivalent of the filament.",
+      "status": "assumed"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+ "embedder": "ollama:nomic-embed-text",
+ "chunks": 290,
+ "dims": 768
+}
